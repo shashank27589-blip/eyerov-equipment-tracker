@@ -4,6 +4,24 @@ Shashank Kashyap | EyeROV internship project
 
 A remote operations team needs a shared picture of which underwater equipment is available. ROVTrack lets operators maintain a MongoDB inventory, search by name, filter by type or status and watch fleet counts change across authenticated tabs.
 
+## Live Demo
+
+[Open ROVTrack](https://rovtrack-eyerov.onrender.com)
+
+Render’s free tier may put the service to sleep after inactivity. The first page load can take longer while the service starts up.
+
+### Demo Access
+
+- **Email** — [recruiter@rovtrack.example](mailto:recruiter@rovtrack.example)
+- **Password** — Provided privately for evaluation.
+
+### Test real-time WebSocket synchronization
+
+1. Sign in to the live application, open it in a second browser tab and confirm both dashboards show **Live**.
+2. In the first tab, add a camera named **Demo Camera** with status **Operational**. Switch to the second tab and check that the new row appears without refreshing.
+3. In the first tab, edit the camera, select **Under Maintenance** and save. In the second tab, check that the status and both affected counts update automatically. The total should stay the same.
+4. Delete the camera you created and confirm it disappears from both tabs.
+
 ## Run locally
 
 Install Node.js 24 with npm, Git and Docker Desktop with Linux containers. Use PowerShell from the repository root. On a fresh machine install with `winget install OpenJS.NodeJS.LTS`, `winget install Git.Git` and `winget install Docker.DockerDesktop`. Restart Windows if prompted and start Docker Desktop.
