@@ -7,6 +7,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { createServer } from "node:http";
 import { Server } from "socket.io";
+import { fileURLToPath } from "node:url";
 const { CLIENT_URL: origin, JWT_SECRET: key, PORT } = process.env;
 const app = express();
 const server = createServer(app);
@@ -74,6 +75,11 @@ app.get("/api/auth/me", async (req, res) => {
   res.json(user);
 });
 app.use("/api/equipment", equipmentRoutes(io));
+if (process.env.RENDER_EXTERNAL_URL) {
+  const dist = fileURLToPath(new URL("../frontend/dist/", import.meta.url));
+  app.use(express.static(dist));
+  app.get("/login", (req, res) => res.sendFile("index.html", { root: dist }));
+}
 app.use((req, res) => res.status(404).json({ message: "Unknown endpoint" }));
 app.use((error, req, res, next) => {
   const status = error.status || 500;

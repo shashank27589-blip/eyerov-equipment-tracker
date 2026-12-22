@@ -39,6 +39,17 @@ In another terminal at the root run `npm.cmd --prefix frontend run dev`. Use loc
 
 Compose overrides the API port and uses mongo as the database hostname. The browser uses localhost for HTTP and WebSocket traffic. Docker builds use the frontend defaults and exclude .env files. Seed skips existing email and sample IDs or names, preserves edits and restores deleted samples on the next seed. Changing the password setting alone cannot reset an existing account. Choose a new demo email and reseed for a fresh login.
 
+## Hosted demo and deployment
+
+Recruiters can request a dedicated demo login from Shashank. The hosted account is separate from the locally generated account. Use sample records only. All demo users share the same editable inventory.
+
+The optional `render.yaml` Blueprint runs one free Node service. Express serves the React build, REST endpoints and Socket.IO on one origin. Render supplies the service URL for CORS and WebSocket origin checks. The browser uses relative API paths. The first startup seeds the inventory. Subsequent hosted starts skip seeding when the account exists.
+
+1. Create a free MongoDB Atlas cluster and a database user with read/write access only to `rovtrack`.
+2. Create a Render Blueprint from this repository. Keep the free plan. Supply `MONGODB_URI` with the database name in the connection string and a random `DEMO_PASSWORD` privately in Render. The Blueprint generates the JWT key. Keep secrets out of Vite variables.
+3. In Atlas Network Access, allow the service's outbound IP ranges from Render's Connect menu. Retry deployment if the first connection failed before access was configured.
+4. Check `/api/health`, sign in and repeat the two-window test below. Allow time for a sleeping free service to start. Changing the password variable alone does not rotate the stored password.
+
 ## Design
 
 ```mermaid

@@ -141,7 +141,9 @@ export default function Dashboard({ user, token, logout }) {
   useEffect(() => {
     refresh();
     const socket = io(
-      import.meta.env.VITE_SOCKET_URL || "http://localhost:4000",
+      import.meta.env.VITE_API_URL === "/api"
+        ? window.location.origin
+        : import.meta.env.VITE_SOCKET_URL || "http://localhost:4000",
       { auth: { token }, transports: ["websocket"] },
     );
     socket.on("connect", () => {

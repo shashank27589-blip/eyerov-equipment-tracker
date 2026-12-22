@@ -1,5 +1,7 @@
 import "dotenv/config";
 import mongoose from "mongoose";
+if (process.env.RENDER_EXTERNAL_URL)
+  process.env.CLIENT_URL = process.env.RENDER_EXTERNAL_URL;
 const { MONGODB_URI, JWT_SECRET, CLIENT_URL, PORT } = process.env;
 if (
   !MONGODB_URI ||

@@ -11,9 +11,13 @@ if (
   throw Error(
     "Set demo email and password (10 characters minimum, 72 bytes maximum)",
   );
-await connect();
-try {
-  if (!(await User.exists({ email })))
+async function seed() {
+  const existing = await User.exists({ email });
+  if (existing && process.env.RENDER_EXTERNAL_URL) {
+    console.log("Hosted inventory already initialized");
+    return;
+  }
+  if (!existing)
     await User.create({
       name: "Demo Operator",
       email,
@@ -38,6 +42,13 @@ try {
       });
   }
   console.log("Seed complete");
+}
+try {
+  await connect();
+  await seed();
+} catch {
+  console.error("Seed failed. Check database access and demo configuration.");
+  process.exitCode = 1;
 } finally {
   await mongoose.disconnect();
 }

@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: rovtrack-eyerov
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm ci --prefix backend && npm ci --prefix frontend --include=dev && npm --prefix frontend run build
+    startCommand: node backend/seed.js && node backend/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24.18.0"
+      - key: VITE_API_URL
+        value: /api
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DEMO_EMAIL
+        value: recruiter@rovtrack.example
+      - key: DEMO_PASSWORD
+        sync: false
