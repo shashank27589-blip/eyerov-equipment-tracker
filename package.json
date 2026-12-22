@@ -1,0 +1,16 @@
+{
+  "name": "rovtrack",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint backend/*.js frontend/*.jsx frontend/*.js",
+    "browser": "node browser.js"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "globals": "^17.15.1",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3"
+  }
+}

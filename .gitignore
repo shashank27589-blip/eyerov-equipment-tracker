@@ -1,0 +1,11 @@
+node_modules/
+.env*
+!.env.example
+dist/
+*.log
+*.tmp
+coverage/
+private-docs/
+test-results/
+*.pdf
+.DS_Store
