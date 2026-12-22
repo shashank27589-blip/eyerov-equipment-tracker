@@ -1,4 +1,5 @@
 import { connect, User } from "./models.js";
+import { databaseFailure } from "./diagnostics.js";
 import equipmentRoutes from "./equipment.js";
 import express from "express";
 import mongoose from "mongoose";
@@ -93,7 +94,7 @@ app.use((error, req, res, next) => {
 try {
   await connect();
   server.listen(Number(PORT), () => console.log("API listening on", PORT));
-} catch {
-  console.error("Check MongoDB connection");
+} catch (error) {
+  console.error("API startup failed:", databaseFailure(error));
   process.exit(1);
 }

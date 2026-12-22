@@ -50,6 +50,12 @@ The optional `render.yaml` Blueprint runs one free Node service. Express serves 
 3. In Atlas Network Access, allow the service's outbound IP ranges from Render's Connect menu. Retry deployment if the first connection failed before access was configured.
 4. Check `/api/health`, sign in and repeat the two-window test below. Allow time for a sleeping free service to start. Changing the password variable alone does not rotate the stored password.
 
+### Render startup troubleshooting
+
+Render supplies `RENDER=true`. Both startup processes select `rovtrack` explicitly, even when the URI omits the database. Atlas authenticates against `admin`. Grant the database user only `readWrite` on `rovtrack`. Server selection waits up to 30 seconds on Render.
+
+Check the first failure line in Render Logs. For **AUTH**, verify the Atlas database user and percent-encode reserved characters in its URI password once. For **PERMISSION**, check the database role and cluster restrictions. For **NETWORK**, compare Render outbound ranges with the Atlas IP access list and confirm the cluster is running. For **DNS**, check the Atlas hostname. For **TLS**, check certificate trust and network access without disabling verification. For **URI**, copy the Atlas Drivers URI again and replace all placeholders. Keep database credentials separate from the app's `DEMO_PASSWORD`.
+
 ## Design
 
 ```mermaid

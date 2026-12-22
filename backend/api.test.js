@@ -2,6 +2,23 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import "dotenv/config";
 import jwt from "jsonwebtoken";
+import { databaseFailure } from "./diagnostics.js";
+
+test("startup diagnostics classify failures without echoing driver messages", () => {
+  const sensitive = "mongodb://example.invalid/private";
+  for (const [detail, category] of [
+    [{ code: 18 }, "AUTH"],
+    [{ code: 13 }, "PERMISSION"],
+    [{ name: "MongoParseError" }, "URI"],
+    [{ code: "ETIMEDOUT" }, "NETWORK"],
+    [{ cause: { code: "ENOTFOUND" } }, "DNS"],
+    [{ code: "ERR_TLS_CERT_ALTNAME_INVALID" }, "TLS"],
+  ]) {
+    const result = databaseFailure({ message: sensitive, ...detail });
+    assert.ok(result.startsWith(category + ":"));
+    assert.ok(!result.includes(sensitive));
+  }
+});
 const credentials = {
   email: process.env.DEMO_EMAIL,
   password: process.env.DEMO_PASSWORD,
